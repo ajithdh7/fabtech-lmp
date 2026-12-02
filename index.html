@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabtech Engineering LLC — LMP Portal</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b3e;--navy2:#1a2a5e;--accent:#2563eb;--accent-hover:#1d4ed8;
+  --surface:#ffffff;--surface1:#f9fafb;--surface2:#f3f4f6;
+  --border:#e5e7eb;--border-strong:#d1d5db;
+  --text:#111827;--text2:#374151;--text3:#6b7280;--text4:#9ca3af;
+  --success:#16a34a;--success-bg:#f0fdf4;--success-border:#86efac;
+  --warning:#d97706;--warning-bg:#fffbeb;--warning-border:#fde68a;
+  --danger:#dc2626;--danger-bg:#fef2f2;--danger-border:#fca5a5;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --radius:8px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:var(--text);background:#f1f5f9;height:100vh;overflow:hidden}
+.app{display:flex;height:100vh;overflow:hidden}
+.sb{width:220px;background:var(--navy);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sb-head{padding:16px;border-bottom:1px solid var(--navy2);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sb-logo{width:36px;height:36px;flex-shrink:0}
+.sb-logo img{width:36px;height:36px;object-fit:contain;filter:brightness(0) invert(1)}
+.sb-co{font-size:12px;font-weight:600;color:#fff;line-height:1.2}
+.sb-sub{font-size:9px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.06em;margin-top:1px}
+.nav-sec{padding:6px 0}
+.nlbl{font-size:9px;font-weight:600;color:rgba(255,255,255,.28);padding:7px 16px 2px;text-transform:uppercase;letter-spacing:.07em}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.55);transition:all .1s;user-select:none}
+.ni i{font-size:15px;flex-shrink:0}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.act{background:rgba(255,255,255,.13);color:#fff;font-weight:500;border-left:2.5px solid #60a5fa}
+.sb-user{margin-top:auto;padding:12px 16px;border-top:1px solid var(--navy2);display:flex;align-items:center;gap:9px;flex-shrink:0}
+.av{width:30px;height:30px;border-radius:50%;background:#1e3a6e;color:#93c5fd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:12px 24px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.topbar h2{font-size:15px;font-weight:600;color:var(--text)}
+.pg{flex:1;overflow-y:auto;padding:20px 24px;background:#f8fafc}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-size:12px;border:1px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;background:#fff;color:var(--text);font-family:inherit;font-weight:500;transition:all .1s}
+.btn:hover{background:var(--surface2)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-s{background:var(--success-bg);color:var(--success);border-color:var(--success-border)}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-w{background:var(--warning-bg);color:var(--warning);border-color:var(--warning-border)}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.kpi.warn::before{background:var(--warning)}
+.kpi.success::before{background:var(--success)}
+.kpi.purple::before{background:var(--purple)}
+.kl{font-size:11px;color:var(--text3);margin-bottom:6px;font-weight:500}
+.kv{font-size:26px;font-weight:700;color:var(--text)}
+.ks{font-size:11px;color:var(--text4);margin-top:3px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ct{font-size:13px;font-weight:600;color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;color:var(--text3);border-bottom:1px solid var(--border);background:var(--surface1);text-transform:uppercase;letter-spacing:.04em}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr.cl{cursor:pointer}
+tr.cl:hover td{background:var(--surface1)}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.bs{background:var(--success-bg);color:var(--success)}
+.bw{background:var(--warning-bg);color:var(--warning)}
+.bd{background:var(--danger-bg);color:var(--danger)}
+.ba{background:#eff6ff;color:#1d4ed8}
+.bn{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+.bp{background:var(--purple-bg);color:var(--purple)}
+.al{padding:10px 14px;border-radius:var(--radius);font-size:12px;display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;line-height:1.5}
+.al i{flex-shrink:0;margin-top:1px;font-size:15px}
+.al-w{background:var(--warning-bg);color:#92400e;border:1px solid var(--warning-border)}
+.al-s{background:var(--success-bg);color:#14532d;border:1px solid var(--success-border)}
+.al-a{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+.al-p{background:var(--purple-bg);color:#4c1d95;border:1px solid #ddd6fe}
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:14px;gap:0}
+.tab{padding:8px 16px;font-size:12px;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500;transition:all .1s}
+.tab:hover{color:var(--text)}
+.tab.act{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.df{background:var(--surface1);border-radius:var(--radius);padding:10px 14px;border:1px solid var(--border)}
+.dl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;font-weight:600}
+.dv{font-size:13px;font-weight:600;color:var(--text)}
+.pb{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
+.pf{height:100%;border-radius:3px;transition:width .4s}
+.pf-b{background:var(--accent)}
+.pf-g{background:var(--success)}
+.pf-w{background:var(--warning)}
+.bk{display:inline-flex;align-items:center;gap:6px;color:var(--accent);cursor:pointer;font-size:12px;margin-bottom:14px;font-weight:500}
+.bk:hover{text-decoration:underline}
+.fl{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:.04em}
+.fi{width:100%;padding:8px 10px;font-size:12px;border:1px solid var(--border-strong);border-radius:var(--radius);background:#fff;color:var(--text);outline:none;font-family:inherit}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ac{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;transition:border-color .15s}
+.ac:hover{border-color:var(--border-strong)}
+.ac-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ac-form{margin-top:12px;border-top:1px solid var(--border);padding-top:12px;display:none}
+.cs{background:var(--surface1);border-radius:var(--radius);padding:14px;margin-top:14px;border:1px solid var(--border)}
+.cr{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid var(--border);color:var(--text2)}
+.cr:last-child{border-bottom:none;font-weight:700;font-size:13px;color:var(--text);padding-top:10px}
+.seg{display:flex;align-items:flex-start;gap:10px;background:var(--surface1);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
+.sn{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.sn-d{background:var(--success);color:#fff}
+.sn-p{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+.section-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;border-radius:var(--radius);padding:10px 18px;font-size:12px;font-weight:600;display:none;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.upload-zone{border:2px dashed var(--border-strong);border-radius:12px;padding:36px;text-align:center;cursor:pointer;background:var(--surface1);transition:all .15s}
+.upload-zone:hover{border-color:var(--accent);background:#eff6ff}
+.workflow-steps{display:flex;align-items:center;gap:0;margin-bottom:20px;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ws{flex:1;padding:12px 8px;text-align:center;font-size:11px;font-weight:600;color:var(--text3);border-right:1px solid var(--border);position:relative}
+.ws:last-child{border-right:none}
+.ws.done{background:var(--success-bg);color:var(--success)}
+.ws.active{background:#eff6ff;color:var(--accent)}
+.ws.pending{color:var(--text4)}
+.ws-num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin:0 auto 4px;background:var(--surface2);color:var(--text3)}
+.ws.done .ws-num{background:var(--success);color:#fff}
+.ws.active .ws-num{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app" id="app"></div>
+
+<script>
+const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATEAAAEJCAYAAAD8TBCoAAAZs0lEQVR4nO3da3CU133H8d95dlerXe1qpd0VWnQDJFRQkLgjBAZjHAIE8KWFCXHSZpLJTDvptHmR6eRFZ5pp8qYzddvptBPPtJ22nqkTu9OMncQKxheCkATCRgIhQEQChO5aXVZaaaWV9vb8+4JKDY5tjLhIR/w+Mx4DlpZH1u5X5znP2fMoEQERka6MhT4AIqIHwYgRkdYYMSLSGiNGRFpjxIhIa9aFPgC6N9M0MTU1hWQyudCH8ljYbDY4nU4YBn/G0r0xYhowTRO9vb1SXV2NlpYWjI+PYykvjXE4HMjJyYHVaoWIIDs7G36/HyUlJSgsLITX61XZ2dmw2+2wWCwLfbi0wNRSfjEsJalUCpFIBC0tLfLKK6+goaEBQ0NDmJmZWehDe+iUUlBKzf3eMAxYLBZYrVY4HA44nU6UlZVh9+7dqKqqQlFRkVq2bBkyMjJgsVju+lxa+hgxzYgIxsfHcfnyZamvr8eJEyfQ1NSEWCy20If22FmtVmRnZ6OwsBBlZWWoqKjArl27UFlZqWw220IfHj0mjJjG4vE4hoaG8MEHH0h1dTWampowNDSE6enpJX26+UkMw4DNZoPP58P27dvx7LPPYufOnSgpKVEul4unnUsYI7ZETE5O4urVq3LmzBm8/vrraG1tRSKRWOjDWjA2mw2FhYXYtWsXDh06hCNHjqiMjIyFPix6BBixJSYWi+HGjRtSW1uLN998E9evX8fw8PATGzTDMOD3+3HkyBEcPXoU27dvV16vl/NmSwgjtkSJCMLhMNra2uS1115DfX09xsfHF/qw7ksoFEI8Hgdw58LGgywxUUrB7Xbj0KFD+Na3voXdu3crh8PxsA6VFhAj9gSYmJhAMBhENBrV6ps9PDyMWCw2F+Senh709fVhaGgIAwMDCAaDGBwcRCKRQCKRgGma93xMq9WK5cuX49ixY/jGN76B8vJyZbVypZHOGDHShojANE2Ypol4PI7R0VHU1dVJX18frl+/jmAwiIGBAfT09GBsbOwzo2YYBtasWYPvf//7eO6555TP53uMXwk9TIzYEy4YjKG6ulX6+0OIx+89knlYPB4XvvrV9aqw0PVAjzMbtVgshmg0irGxMQwODkpbWxtOnjyJmpoaRKNRxGKx34maUgo+nw/79u3DD3/4Q1VaWsq5Mg0xYk840wS6uydx4kS7vPfeLTQ29iMYDEPk0b6YV67MwU9/ehTbty97JH+RiGBmZgaDg4P46KOP5Ne//jVaW1tx/fp1hEKhu5agKKXw/PPP47XXXlMu14NFlR4/RowAACJAKDSDjz4akldfbcKFC13o759EMmkCkLmPeVhPl5Urc/DGG8ceWcQ+Lh6PY3h4GA0NDfLzn/8cH374Ifr7++fW1G3btg3vvPMOTys1xIjRXUSAmZkUhoen8f77HdLRMQTTFExMxHDt2hAuXhzC5GTsgWP2uCM267fn05qamuQnP/kJampqsGrVKlRXVzNiGuJlGbqLUoDDYUFRkQvf/vb6ucAkEiZ6eyN4991O+fGPz+Pq1QEA+s0fGYaB9PR05OXlIS8vT1VVVaGhoUE6OjrAtyrpiSMxui+plODdd/vkK1/5L0xNxef9OAs1EvskIoJEIgGbzcaJfQ1xwya6LxaLQlVVjtqwoRQWi0J5+TK4XGkLfVgPRCmFtLQ0BkxTjBjdN7vdhhUr8qCUwuRkDIbBFz8tHM6J0bwYhoKIoLNTr7cy0dLDkRgRaY0RIyKtMWJEpDVGjIi0xol9eiSUAtLS1KdeuUxPN5BMCqanH+9mjYZhYPZOcEopWCyKSys0x4jRIyDIzrbj+PEv4ItfLIbXm4GPd8JuT0NdXS9+8IMTYpqPZ8G1UgqBQBaWLbNDBMjJcaO42IOCgiysXOlVgYATaWk8OdENI0aPgMLYWBxvvXULmZlu/OmfFqj8fA8slrsD8dZbXXLmTDdSqcf5rpGuuV9ZLAoOhxVerxOrVvnl4MEv4MUXS7BypVvZ7ZbfCS8tTowYPRIiQDAYwT/8Qz2qq6/LN7+5CUeOlKK01Kd++xRTKTzWWPz/u+wUUilgcjKJyckJdHdPoKGhE6+84sYzz6ySP/iDMjz1VL7y+5083Vzk+N5Jum9TUyb+5E8+lDfeeP9zj6LsdgM7dhTg+PEyuFx2OJ3p6OuL48KFmw9te597EREMD09hdHQKweAUwuE4otEETPPuSCklyMnJwKFDa/Hd7+7Ahg13h5cWF0aM7tt8IgYAhgHY7RYYBlBUlIN/+7cXsHGj73GOwxCPm4jHkxgfn8HAQFSamvrR1NSHurouDA5OIZEw56JqsxlYs8aL7353J77+9QrldPLEZTHid4UeG9MEpqdTAO7822o1kJHxeLe/mb31ZG6uC7/3e1BPP12ESCSOhoYeOX++D2fPduHChX6Mj88gkTBx9eow/vqvT0HEkK99bZ1yufiSWWz4HaHPZJomLl26JJs3b1ZLcW5IKSAzMw3795eovXtXIhzegqamoPzTP53D2bM9mJxMYGBgCn/1Vx9gbMyUP//z9crp5N3EFxNeT6bPZJommpub5+7/uFTdWddmwbJlGThwoFj953/+vvrbvz2EysoCGAYwNDSJv/u7U6iu7uT8yyLDiNFnslqtOH78uHqSdj01DIVA4M7Otj/+8SEcPboebrcd4fAMamv7F/rw6GMYMbonl8sFw3jynio2m4EtW5arf//359SPfnQAfn/GY17TRp8H58RoyRERiMjc+q4Hnctzuaz49rfLlc/nlo6OyYdxiPQQMWKktdm7F42P39mc0ev1IhwOo6+vT+LxOOx2O2w2GzIzM5XH40FGRsa8RpVutw1f+1qJikRSD/tLoAfEiJGWUqkURkdH0draKv39/QiHw1i3bh0qKipUJBJBRkaGSqVS0tXVhd7eXiQSCSkoKMDBgwfV9PQ0nE4nHA7HfY3SLBaFrCy+ZBYbfkdIK6ZpYmxsDFeuXJGWlhaMjY3BarWioqICW7duVZcvX5a6ujoUFBSguLgYW7ZsURUVFbhy5Yrk5uYiFArh3XffFYfDgYqKCpSUlPCu35pjxEgbyWQSLS0tcunSJfT19cEwDBQWFqKiogJFRUVqdHQUhYWFqrKyUhobG3Hr1i14vV4pLCxEZWWl8vl8uHjxogwODiKRSKC7uxvFxcVSVVWlioqKnsiLF0sBI0baSKVSME0TZWVlqKioQEZGBrKzs5XP58OJEyfkxo0bWLVqFTZt2qQCgYA0NzdjcHAQmZmZiMfjuHTpkuTn56sDBw5IfX09JiYm0NbWhuHhYXn22Wexdu1aZbFwIatu+KOHFr3Zq43Dw8Po6OiA2+1GWVmZ6u7uRm1trYyPj8Pn82Fqagqtra04efKkxONx7N+/Xx07dkytXbtW1dXVycmTJ1FfXy8FBQVqz5498Hg8EBGMjo7i/fffR1tbmySTyYX+cuk+MWK0qJmmiXA4jFgshg8//FBaW1sxODiIeDyOnp4etLe3o7a2VsrKytT69esBAFNTUxgZGUFaWhpycnIwMjIiPT09EBG0t7fjZz/7mbhcLnX06FGVm5sLAAiHw3jnnXfQ2dm5gF8tzQcjRouWaZpoa2uTrq4uCQaD6Oq6s6GhzWbD7O4rIoKbN28iHA5j48aNas2aNdi7dy/Wrl2rLl68KPX19eL3+9W6deug1J17ZYZCIdTX14tpmti+fTucTicyMjIQCARgmiZSKS6j0AnnxGjRikajuHTpErZu3ao6OzslGo0CAEKhEJRSMAwDVqsVSil0d3fLM888o3JyctSNGzfkF7/4hYRCIYgIIpGI7Ny5U6VSKbl8+TKUUujp6UFNTY08//zz6tixYwAAu92O9vZ2GR0dxdatW5XVypeHDvhdokVrYmICXq8XOTk5uH37NlwuFywWCzIzM5Geno6Kigps3LgRbrdbmaYpN27cEL/fr65du4ZgMDh3tbG1tRW5ublSVVWlRkZGJBQKYdWqVVi1ahWUUigsLMT58+fl4sWLGB8fRyAQwOrVq+H3+xf4/wB9HowYLVputxvbtm1Tbrd77lTRMAxkZGQgPT0dxcXF6vbt29Lc3Cw9PT2w2Ww4fPgwysvLZxe4AgBisRgaGxuxfPly7N+/X01NTYnP51OhUEjOnDkjmzdvVoZhYGxsDAAwNjaGcDjMiGmCEaNFKZlM4r333hOr1Yo9e/aohoYG6e7uhlIKNpsNx44dU11dXXLy5Mm75scuXLggX/rSl9SaNWvk6tWrsNlsCAQCKCsrg9PpRHZ2Nrq7u9Xrr78u4XAYIgKLxSIbNmxQTqdTotEoYrEYgsGgFBcXK64dW/wYMVqU4vE4gsEg3G43RATRaHRupDQ7B5aXl6fS09Nlenp67s9v376NGzduSGVlpbLb7VJQUIDs7Gw1NjYm586dk9LSUng8HjW7P5pSCsFgENu2bUNxcTGuXbsG0zQRjUbBrdv1wB8ztCglEgnMzMxgZGQE09PT8Pl8c3Ncs0slHA4HCgsL59aRzZ5qAsDy5cuxe/duNTQ0hLffflt++ctform5GS0tLXC73VixYsVcpEKhEOLxOIqLi/Ek7Zu2VHAkRvNy543TCsCjGa3YbDakp6djcHAQQ0ND4vV6YbFYYJomAKC7uxu3b9+WtWvXYmBgAH6/H8XFxfD7/UilUmhra5OcnBw1MDCAUCg097gDAwPo7++XFStWoL29HalUCrFYDBMTE5KRkaFsNpss9V1slxpGjO6bYQBut4JhAPNdUpVKyWd+blpaGjIzMzE0NISenh7s2rVLNTc3S19fH4A7k/UdHR04ePCgys/PRyKRwPDwsJw/f37ufZX79++XnTt3qlAoJJFIBMCdRa03b97E+vXrldfrlUgkAovFgmQyCafTObcB5P3ucEELhxGj+2axKAQCBh5kzjuZjCOZ/PQRj2EY8Hq9MAwDvb29SCaTKC0txcDAAJYtW4by8nIUFBSoVCqFjIwMVFdXS0dHx133AmhpacGLL76IjRs3oq6uDgDgdDphsVjg9/uxb98+FY/Hxel0Kp/PB6vVigMHDigRQXZ2Nt8QrglGjO6bxQIsX+6EzWZFLDa/U69oNIaJiZlP/e9KKeTl5cFut2NiYgJ9fX2yYcMG5fV6xeVyqbGxMWlubpZIJILdu3er4uLiuRX9swYHB3Hr1i2pqKhQFotFHA7H7D5iavZ0tbW1FYlEQiorKxUAnD9/Xvx+P6qqqjgM0wQjRvfNYlEoLHTD5bJjcnJ+EYtE4ujqmoRpCj7p7tpKKaxcuVKtXr1aMjMzkZ+fr1wuF7Kzs9WpU6ekp6dnbn4skUjICy+8oGKxmNTW1iIej8MwDGRnZyMzM1N5vV5s3LhRNTY2SmNjI5LJpLz00kuqv79fWlpaYLfbsWPHDgwODkpXVxfcbjcn+DXC8TLNS35+JnJyPPP+fNM0ceFCENPT5qd+jMfjwcGDB1VRURHq6urkV7/6lTgcDqxYseKu+are3l7U1dVJSUmJ2rVrF3Jzc3HgwAF8+ctfVmNjY1JXVyeJRAITExMYGhrC1NQUEonE3GN4vV5YrVZ0dnbC5/OhqqpK2e32eX9t9HhxJEbzkp/vVGVluXLtWh9Mcz5XKBXOnu1Bf/80Sks/eWfV2SUTnZ2daGlpmb1iKVu2bFGTk5PS0tKCZDIJEcGVK1eQSqVk7969av369QiFQjhz5ox0dnbCbrcjNzdXNm/erDo6OiQej98VwdkLA319fXj66afh8/k4qa8RjsRoXjweG555phhW6/xf7D09QZw6dUs+6yqlUgqVlZWqtLQUqVQKjY2NqKmpkaeeekrt27cPsyMmpRQcDgesViusVivsdjssFsvcQtmLFy/C5XJh06ZNcLlccDgcsFgsKCoqwqZNm1QwGJRNmzahrKxsSd7pfClTXJVM83X58pgcPPgqgsGJeX2+UoKqqlL88z8fxJYtvk8th4ggGAyipqZG2tvboZRCeXk5Nm/erEZGRuTatWtYtmwZqqqq1OXLl6W9vR1bt25FIBBQV65ckfb2dkQiERw4cACrV69WIyMjcDgcmJiYEKWUCgQCSCQSyMrKAneu0A8jRvMWjabwF39xQf7jP07P+yql1arwzW9uw8svf1FlZaV95seOj4/j9OnT0tbWhlgsBo/Hgx07dqCkpET935VGqa2txeTkJOx2OwoLC7F9+3aVnp6OqakpZGVlob+/X65evYrR0VEkk0nk5eVhz549KhAIcEmFphgxmjcR4Pr1sPzxH/8S587dxnyfSh5POl5++Qj+8A/LlMPx2SGZ3dG1qalJent7kZeXh/3796vR0VFYrVZMTk5Kd3c3QqEQxsfHYbVacfjwYWW1WnH27Fn5zW9+g1QqBa/Xi5UrV6KysnJud1fSEyNGDyQWM/Gv/9oif/mXJzA5mZjnowiKi5fj5Zf347nnViib7d4jomg0ioGBgbmb47711ltisViwevXqueUYiUQCsVgMOTk5qK2tlWvXriErKwuFhYXYvHmz8vv94FVI/TFi9MDGx+P4zndq5H/+5zySyfk9n5QC8vKy8fd/fxgvvrhK2e2f79RORGbfcoTR0VGZmJhAOBxGWloavF4vSktLlVIKAwMDcLlc8Pl8sNlsPHVcQhgxemAiQEtLWP7sz36Bc+c6YX760q97PRJKS3Pxve89ha9+de0958g++Vjkrj3yLRYLl0sscYwYPRSmKTh1qku+972TaG0dmufasTs8nnR8/evr8Z3vbENpabay23kvSPp0jBg9NLFYCqdP98kPfvABLlzoxp2teuYnLc3A+vXL8cILa/HSS+tUcXE2OKCiT8KI0UOVSgnee69TfvSj07h0qQ+x2LzPLaHUnZiVly/D8ePlePrplSguzlaZmXY86OgsmRREowl0d0ekqWkEmzfnoaLCzUxqiBGjhy6VEty8OYa/+Zta+elPryCRmH/IZlmtQCDgxtateVi/Pgdf+coG5OW5VVZW2uee8xIBJicT6OmJyPvv30JLywDOnetDT88UXn31JRw7ls+IaYgRo0dCBBgcjOLNN2/Iv/zLeVy/PohE4sGfa0oBNpuBnBwnPB47SktzUFrqRV6eC6tXZ/3ORQWlgOHhGVy9GkJ7+yj6+kYQCk1jdDSGmZkkTFNgtdrx+ut/xIhpihGjR+rOgthR+cd/bMDbb/8GwWAEDzJX9il/y2/980lmt9IGPv53GwZQUODFq68ex969yxgxDTFi9MiJCCYmEmhpGZQ33riG06c7cOvWKBKJ1LxX+c/X7EguP9+Ndevy8PzzZdixI4CSEq9yOHgVVEeMGD1Wpim4dSuC//7vFmls7MHly4MYHp7C9HQCpvkoBkICq1UhIyMNgYALGzYEsGFDAIcPl+ILX8hVNhsHX7pjxGhBJJMmxsam0dsbkfb2UTQ0dKGmpgN9fRHMzKSQSt15Xpom5n49a/Y5+/EJfcMADEPBalWw2y3IykrHpk152LFjBdat86OgwI3ly93K40mHxcJ4LRWMGC04ESCVMjE+HkNnZ1gGB6cQCk1CxEQ0KhgYmEQqlZz7+EgkjkTChNebPvdnSgFZWXb4/U54PA4UFHiQn+9RHk8a0tOtn7gFNi0NjBgtaiKY20t/VjJpwjTvrCH7bUopxuoJxIgRkdb4Vn4i0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdYYMSLSGiNGRFpjxIhIa4wYEWmNESMirTFiRKQ1RoyItMaIEZHWGDEi0hojRkRaY8SISGuMGBFpjREjIq0xYkSkNUaMiLTGiBGR1hgxItIaI0ZEWmPEiEhrjBgRaY0RIyKtMWJEpDVGjIi0xogRkdb+F6Ni1yoFLOt+AAAAAElFTkSuQmCC";
+
+const USERS={
+  admin:{name:'Jyothish',role:'Admin',email:'jyothish@fabtech.ae'},
+  customs:{name:'Jeffrey',role:'Customs Officer',email:'jeffrey@fabtech.ae'},
+  logistics:{name:'Glorian',role:'Logistics Officer',email:'glorian@fabtech.ae'},
+  finance:{name:'Stephan',role:'Finance',email:'stephan@fabtech.ae'}
+};
+
+const IMP_ACTS=['DO Payment','MOFA / Duty Exemption','BOE (Customs Declaration)','Duty Deposit','Port Charges','Freight Invoice'];
+const IMP_ACCTS=['ALAAN Corporate Card','ALAAN Corporate Card','Dubai Customs CDR','Dubai Customs DR','DP World Account','TT (Bank Transfer)'];
+const EXP_ACTS=['BOE (Export Declaration)','Port Charges','Freight Invoice','Certificate of Origin','GCC Certificate'];
+const EXP_ACCTS=['Dubai Customs CDR','DP World Account','TT (Bank Transfer)','DCCI Prepaid Account','ALAAN Corporate Card'];
+
+const DATA={
+  pos:[
+    {id:'PO-2025-1041',vendor:'Siemens AG',inc:'CIF',eta:'2025-07-10',val:'142,000',proj:'PRJ-07',ship:'Partial',clear:'In Progress',days:26,partial:true,
+     segs:[{no:1,bl:'MSCA-789241',vessel:'MSC Allegria',qty:'60%',eta:'2025-07-05',ok:true,wt:'4,200 kg'},{no:2,bl:'MSCA-789242',vessel:'MSC Bellini',qty:'40%',eta:'2025-07-18',ok:false,wt:'2,800 kg'}],
+     clrId:'CLR-2025-1041',
+     acts:IMP_ACTS.map((n,i)=>({name:n,acct:IMP_ACCTS[i],status:i<3?'done':i===3?'na':'pending',ref:i===0?'DO-441':i===1?'MOFA-N/A':i===2?'BOE-7821':'',amt:i===0?'850':i===1?'':i===2?'4200':''}))},
+    {id:'PO-2025-0988',vendor:'Bosch GmbH',inc:'FOB',eta:'2025-07-18',val:'87,500',proj:'PRJ-05',ship:'Arrived',clear:'Not Started',days:30,partial:false,segs:[],clrId:null,acts:[]},
+    {id:'PO-2025-0944',vendor:'Schneider Electric',inc:'EXW',eta:'2025-08-02',val:'210,000',proj:'PRJ-09',ship:'Partial',clear:'Not Started',days:38,partial:true,
+     segs:[{no:1,bl:'DHL-3391',vessel:'DHL Air',qty:'35%',eta:'2025-07-12',ok:true,wt:'980 kg'},{no:2,bl:'DHL-3392',vessel:'DHL Air',qty:'35%',eta:'2025-07-25',ok:false,wt:'980 kg'},{no:3,bl:'DHL-3393',vessel:'DHL Air',qty:'30%',eta:'2025-08-02',ok:false,wt:'840 kg'}],
+     clrId:null,acts:[]},
+    {id:'PO-2025-0901',vendor:'ABB Ltd',inc:'DAP',eta:'2025-06-28',val:'56,000',proj:'PRJ-03',ship:'Arrived',clear:'Cleared',days:48,partial:false,segs:[],clrId:'CLR-2025-0901',
+     acts:IMP_ACTS.map((n,i)=>({name:n,acct:IMP_ACCTS[i],status:i===3?'na':'done',ref:'REF-'+i,amt:i===0?'850':i===2?'4200':i===4?'2100':i===5?'14400':''}))},
+  ],
+  sos:[
+    {id:'SO-2025-0512',cust:'Al Madina Corp',dest:'Saudi Arabia',inc:'DAP',val:'98,000',proj:'PRJ-06',ship:'2025-07-05',doc:'In Progress',days:8,partial:true,
+     segs:[{no:1,boe:'EXBOE-001',carrier:'Agility',qty:'50%',dep:'2025-07-01',ok:true,wt:'3,100 kg'},{no:2,boe:'EXBOE-002',carrier:'Agility',qty:'50%',dep:'2025-07-05',ok:false,wt:'3,100 kg'}],
+     acts:EXP_ACTS.map((n,i)=>({name:n,acct:EXP_ACCTS[i],status:i<2?'done':'pending',ref:i===0?'EXBOE-339':i===1?'DPW-991':'',amt:i===0?'0':i===1?'1100':''}))},
+    {id:'SO-2025-0488',cust:'Gulf Trading LLC',dest:'Kuwait',inc:'FOB',val:'45,000',proj:'PRJ-04',ship:'2025-07-15',doc:'Not Started',days:18,partial:false,segs:[],acts:[]},
+    {id:'SO-2025-0455',cust:'Riyadh Industries',dest:'Saudi Arabia',inc:'CIF',val:'178,000',proj:'PRJ-08',ship:'2025-07-02',doc:'Completed',days:5,partial:false,segs:[],
+     acts:EXP_ACTS.map((n,i)=>({name:n,acct:EXP_ACCTS[i],status:'done',ref:'REF-EXP-'+i,amt:i===0?'0':i===1?'1200':i===2?'9800':i===3?'450':'0'}))},
+  ]
+};
+
+const ST={view:'login',user:null,role:'admin',pg:{},expandedAct:null};
+
+const NAV=[
+  {sec:'Overview',items:[{id:'dash',icon:'ti-layout-dashboard',lbl:'Dashboard'},{id:'upload',icon:'ti-upload',lbl:'Upload PO / SO'}]},
+  {sec:'Import',items:[{id:'po-list',icon:'ti-package-import',lbl:'PO queue'},{id:'clearance',icon:'ti-file-check',lbl:'Clearance'}]},
+  {sec:'Export',items:[{id:'so-list',icon:'ti-package-export',lbl:'SO queue'},{id:'exp-acts',icon:'ti-clipboard-list',lbl:'Export activities'}]},
+  {sec:'Finance & Admin',items:[{id:'reports',icon:'ti-chart-bar',lbl:'Reports'},{id:'settings',icon:'ti-settings',lbl:'Settings'}]},
+];
+
+const TITLES={dash:'Dashboard',upload:'Upload PO / SO','po-list':'Import — PO queue','po-detail':'Import — PO detail',clearance:'Import — Clearance','clr-detail':'Clearance activities','so-list':'Export — SO queue','so-detail':'Export — SO detail','exp-acts':'Export activities',reports:'Reports',settings:'Settings'};
+
+function bb(c,t,ic=''){return`<span class="bdg ${c}">${ic?`<i class="ti ${ic}"></i>`:''}\ ${t}</span>`}
+function sbadge(s){return s==='Arrived'?bb('bs',s,'ti-circle-check'):s==='Partial'?bb('bp',s,'ti-git-branch'):s==='In Transit'?bb('ba',s,'ti-ship'):bb('bn',s)}
+function cbadge(s){return s==='Cleared'?bb('bs',s,'ti-circle-check'):s==='In Progress'?bb('bw',s,'ti-loader'):bb('bn',s)}
+function dbadge(s){return s==='Completed'?bb('bs',s,'ti-circle-check'):s==='In Progress'?bb('bw',s,'ti-loader'):bb('bn',s)}
+function daysB(d){return bb(d<=5?'bd':d<=10?'bw':'bs',d+'d left')}
+function acbadge(s){return s==='done'?bb('bs','Done','ti-check'):s==='na'?bb('bn','N/A'):bb('bw','Pending','ti-clock')}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.style.display='none',2800);
+}
+
+function go(v,extra={}){
+  ST.view=v;Object.assign(ST.pg,extra);ST.expandedAct=null;render();
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(!app)return;
+  if(ST.view==='login'){app.innerHTML=renderLogin();return;}
+  app.innerHTML=renderSB()+renderMain();
+  const pg=document.getElementById('pg'),ta=document.getElementById('ta');
+  if(!pg)return;
+  const pages={dash:rDash,upload:rUpload,'po-list':rPOList,'po-detail':rPODetail,clearance:rClearList,'clr-detail':rClearDetail,'so-list':rSOList,'so-detail':rSODetail,'exp-acts':rExpActs,reports:rReports,settings:rSettings};
+  if(pages[ST.view])pages[ST.view](pg,ta);
+}
+
+function renderLogin(){
+  return`<div style="display:flex;height:100vh">
+  <div style="width:52%;background:var(--navy);padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+    <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04);top:-120px;right:-80px"></div>
+    <div style="position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,.03);bottom:60px;left:-70px"></div>
+    <div style="display:flex;align-items:center;gap:16px;z-index:1;position:relative">
+      <img src="${LOGO}" style="width:56px;height:56px;object-fit:contain;filter:brightness(0) invert(1);flex-shrink:0" alt="Fabtech logo">
+      <div><div style="font-size:17px;font-weight:700;color:#fff">Fabtech Engineering LLC</div><div style="font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:3px">Logistics Management Portal</div></div>
+    </div>
+    <div style="z-index:1;position:relative">
+      <h2 style="font-size:28px;font-weight:700;color:#fff;line-height:1.35;margin-bottom:14px">Manage your supply chain with precision</h2>
+      <p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.75;max-width:320px">Track full and partial shipments, convert arrivals to clearance, manage 6-step customs activities, and streamline export — all in one platform.</p>
+      <div style="display:flex;gap:24px;margin-top:32px">
+        ${[['End-to-end','PO to Cleared workflow'],['Partial','Multi-consignment tracking'],['Multi-role','Jyothish, Jeffrey, Glorian, Stephan']].map(([n,l])=>`<div style="border-left:2px solid #60a5fa;padding-left:14px"><div style="font-size:15px;font-weight:700;color:#fff">${n}</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px">${l}</div></div>`).join('')}
+      </div>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,.2);z-index:1;position:relative">© 2025 Fabtech Engineering LLC · Sharjah, UAE · All rights reserved.</div>
+  </div>
+  <div style="width:48%;background:#fff;padding:52px 48px;display:flex;flex-direction:column;justify-content:center">
+    <h3 style="font-size:22px;font-weight:700;color:var(--navy);margin-bottom:6px">Sign in to your account</h3>
+    <p style="font-size:13px;color:var(--text3);margin-bottom:28px">Select your role and enter your credentials</p>
+    <div style="margin-bottom:18px">
+      <label class="fl">Select your role</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${Object.entries(USERS).map(([k,u])=>`<button id="rb-${k}" onclick="selRole('${k}')" style="padding:10px 12px;border:1.5px solid ${ST.role===k?'var(--accent)':'var(--border)'};border-radius:var(--radius);cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;color:${ST.role===k?'var(--accent)':'var(--text3)'};background:${ST.role===k?'#eff6ff':'var(--surface1)'};font-family:inherit;font-weight:${ST.role===k?'600':'500'}">${u.role}</button>`).join('')}
+      </div>
+    </div>
+    <div style="margin-bottom:14px"><label class="fl">Email address</label><input class="fi" id="lem" type="email" value="${USERS[ST.role].email}" style="width:100%;padding:10px 14px;font-size:13px;border-radius:var(--radius)"></div>
+    <div style="margin-bottom:22px"><label class="fl">Password</label><input class="fi" type="password" value="••••••••" style="width:100%;padding:10px 14px;font-size:13px;border-radius:var(--radius)" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button onclick="doLogin()" style="width:100%;padding:12px;font-size:14px;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;color:#fff;background:var(--navy);font-family:inherit;letter-spacing:.01em">Sign in →</button>
+    <div style="text-align:center;margin-top:24px;font-size:12px;color:var(--text4);line-height:1.9">Need access? Contact your system administrator.<br><span>Fabtech Engineering LLC · Sharjah, UAE</span></div>
+  </div></div>`;
+}
+
+function selRole(k){ST.role=k;render();}
+function doLogin(){ST.user=USERS[ST.role];go('dash');}
+
+function renderSB(){
+  const active=ST.view;
+  return`<div class="sb"><div class="sb-head">
+    <div class="sb-logo"><img src="${LOGO}" alt="Fabtech Engineering LLC logo"></div>
+    <div><div class="sb-co">Fabtech Engineering</div><div class="sb-sub">LMP Portal</div></div>
+  </div>
+  ${NAV.map(s=>`<div class="nav-sec"><div class="nlbl">${s.sec}</div>
+    ${s.items.map(it=>`<div class="ni${active===it.id||active===it.id+'-detail'||(it.id==='po-list'&&(active==='po-detail'||active==='clr-detail'))||(it.id==='clearance'&&active==='clr-detail')?' act':''}" onclick="go('${it.id}')">
+      <i class="ti ${it.icon}"></i>${it.lbl}
+    </div>`).join('')}
+  </div>`).join('')}
+  <div class="sb-user">
+    <div class="av">${(ST.user?.name||'U').slice(0,2).toUpperCase()}</div>
+    <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${ST.user?.name||''}</div><div style="font-size:10px;color:rgba(255,255,255,.4)">${ST.user?.role||''}</div></div>
+    <button onclick="go('login')" style="background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);border-radius:var(--radius);padding:4px 8px;cursor:pointer;font-size:11px;font-family:inherit" title="Sign out">↩</button>
+  </div></div>`;
+}
+
+function renderMain(){
+  return`<div class="main"><div class="topbar"><h2>${TITLES[ST.view]||ST.view}</h2><div id="ta" style="display:flex;gap:8px"></div></div><div class="pg" id="pg"></div></div>`;
+}
+
+function rDash(el,ta){
+  ta.innerHTML='';
+  el.innerHTML=`
+  <div class="kgrid">
+    <div class="kpi"><div class="kl">Active import POs</div><div class="kv">4</div><div class="ks">2 with partial shipments</div></div>
+    <div class="kpi warn"><div class="kl">Clearances in progress</div><div class="kv" style="color:var(--warning)">2</div><div class="ks">Activities pending</div></div>
+    <div class="kpi success"><div class="kl">Clearances completed</div><div class="kv" style="color:var(--success)">1</div><div class="ks">ABB Ltd — PRJ-03</div></div>
+    <div class="kpi purple"><div class="kl">Total costs (Jun)</div><div class="kv">AED 92K</div><div class="ks">Across 9 projects</div></div>
+  </div>
+  <div class="al al-a"><i class="ti ti-info-circle"></i><div><strong>Convert to clearance ready:</strong> PO-2025-0988 (Bosch GmbH) has arrived and is awaiting clearance. <span style="color:var(--accent);cursor:pointer;font-weight:600;text-decoration:underline" onclick="go('po-detail',{selPO:'PO-2025-0988'})">Open PO and convert →</span></div></div>
+  <div class="al al-p"><i class="ti ti-git-branch"></i><div><strong>Partial shipment alert:</strong> PO-2025-1041 (Siemens AG) — Consignment 1 of 2 arrived. Clearance CLR-2025-1041 in progress. <span style="color:var(--purple);cursor:pointer;font-weight:600;text-decoration:underline" onclick="go('clr-detail',{clrPO:'PO-2025-1041'})">View activities →</span></div></div>
+  <div class="al al-w"><i class="ti ti-alert-triangle"></i><div><strong>Outstanding PO:</strong> PO-2025-0944 (Schneider Electric) — 38 days outstanding, 2 of 3 consignments pending arrival. <span style="color:var(--warning);cursor:pointer;font-weight:600;text-decoration:underline" onclick="go('po-detail',{selPO:'PO-2025-0944'})">View PO →</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card">
+      <div class="ch"><div class="ct">Import POs</div><button class="btn btn-sm" onclick="go('po-list')">View all</button></div>
+      <table><thead><tr><th>PO number</th><th>Vendor</th><th>Shipment</th><th>Clearance</th></tr></thead><tbody>
+      ${DATA.pos.map(p=>`<tr class="cl" onclick="go('po-detail',{selPO:'${p.id}'})">
+        <td style="color:var(--accent);font-weight:600">${p.id}</td><td>${p.vendor}</td><td>${sbadge(p.ship)}</td><td>${cbadge(p.clear)}</td>
+      </tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">Export SOs</div><button class="btn btn-sm" onclick="go('so-list')">View all</button></div>
+      <table><thead><tr><th>SO number</th><th>Customer</th><th>Days left</th><th>Doc status</th></tr></thead><tbody>
+      ${DATA.sos.map(s=>`<tr class="cl" onclick="go('so-detail',{selSO:'${s.id}'})">
+        <td style="color:var(--accent);font-weight:600">${s.id}</td><td>${s.cust}</td><td>${daysB(s.days)}</td><td>${dbadge(s.doc)}</td>
+      </tr>`).join('')}
+      </tbody></table>
+    </div>
+  </div>`;
+}
+
+function rUpload(el,ta){
+  ta.innerHTML='';
+  el.innerHTML=`<div class="card">
+  <div class="ct" style="margin-bottom:8px">Upload PO / SO file</div>
+  <p style="font-size:12px;color:var(--text3);margin-bottom:16px;line-height:1.6">Upload a CSV or Excel export from SAP B1. The system auto-detects Import POs and Export SOs using tax code mappings and UDF flags. Partial shipment columns are automatically detected.</p>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <button class="btn btn-p btn-sm" id="type-po" onclick="setType('PO')">Import PO file</button>
+    <button class="btn btn-sm" id="type-so" onclick="setType('SO')">Export SO file</button>
+  </div>
+  <div class="upload-zone" onclick="simUpload(this)">
+    <i class="ti ti-cloud-upload" style="font-size:36px;color:var(--text4);display:block;margin-bottom:10px"></i>
+    <div style="font-weight:600;margin-bottom:4px;color:var(--text2)">Drop your file here or click to browse</div>
+    <div style="font-size:11px;color:var(--text4)">Supports .xlsx, .xls, .csv — max 10 MB</div>
+  </div>
+  <div id="upres"></div></div>
+  <div class="card"><div class="ch"><div class="ct">Upload history</div></div>
+  <table><thead><tr><th>File name</th><th>Type</th><th>Uploaded</th><th>Import</th><th>Partial</th><th>Export</th><th>Status</th></tr></thead><tbody>
+    <tr><td style="font-weight:500">SAP_PO_Jun2025.xlsx</td><td>${bb('bn','PO')}</td><td style="color:var(--text3)">20 Jun 2025, 09:12</td><td>12</td><td>${bb('bp','2','ti-git-branch')}</td><td>2</td><td>${bb('bs','Processed','ti-check')}</td></tr>
+    <tr><td style="font-weight:500">SAP_SO_Jun2025.xlsx</td><td>${bb('bn','SO')}</td><td style="color:var(--text3)">18 Jun 2025, 14:05</td><td>0</td><td>${bb('bp','1','ti-git-branch')}</td><td>8</td><td>${bb('bs','Processed','ti-check')}</td></tr>
+  </tbody></table></div>`;
+}
+function setType(t){
+  document.getElementById('type-po').className=t==='PO'?'btn btn-p btn-sm':'btn btn-sm';
+  document.getElementById('type-so').className=t==='SO'?'btn btn-p btn-sm':'btn btn-sm';
+}
+function simUpload(el){
+  el.style.borderColor='var(--accent)';el.style.background='#eff6ff';
+  document.getElementById('upres').innerHTML=`<div class="al al-s" style="margin-top:12px"><i class="ti ti-circle-check"></i>File processed — 7 Import POs detected (2 with partial shipments), 3 Export SOs (1 partial), 4 Local (excluded)</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px">
+    <div class="kpi"><div class="kl">Import POs</div><div class="kv" style="font-size:20px">7</div></div>
+    <div class="kpi warn"><div class="kl">Partial shipments</div><div class="kv" style="font-size:20px;color:var(--warning)">2</div></div>
+    <div class="kpi"><div class="kl">Export SOs</div><div class="kv" style="font-size:20px">3</div></div>
+    <div class="kpi"><div class="kl">Local / excluded</div><div class="kv" style="font-size:20px">4</div></div>
+  </div>`;
+}
+
+function rPOList(el,ta){
+  ta.innerHTML=`<button class="btn btn-p btn-sm" onclick="go('upload')"><i class="ti ti-upload"></i>Upload file</button>`;
+  let filt='all';
+  el.innerHTML=`<div class="tabs" id="potabs">
+    <div class="tab act" onclick="setPoFilter('all',this)">All (${DATA.pos.length})</div>
+    <div class="tab" onclick="setPoFilter('partial',this)">Partial shipments (${DATA.pos.filter(p=>p.partial).length})</div>
+    <div class="tab" onclick="setPoFilter('arrived',this)">Arrived (${DATA.pos.filter(p=>p.ship==='Arrived').length})</div>
+    <div class="tab" onclick="setPoFilter('pending',this)">Not started (${DATA.pos.filter(p=>p.clear==='Not Started').length})</div>
+  </div>
+  <div id="po-tbl-wrap" style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+    ${renderPOTable('all')}
+  </div>`;
+}
+function renderPOTable(f){
+  const rows=DATA.pos.filter(p=>f==='all'?true:f==='partial'?p.partial:f==='arrived'?p.ship==='Arrived':p.clear==='Not Started');
+  return`<table><thead><tr><th>PO number</th><th>Vendor</th><th>Incoterms</th><th>Value</th><th>ETA</th><th>Shipment</th><th>Consignments</th><th>Clearance</th><th>Days outstanding</th></tr></thead><tbody>
+  ${rows.map(p=>`<tr class="cl" onclick="go('po-detail',{selPO:'${p.id}'})">
+    <td style="color:var(--accent);font-weight:600">${p.id}</td>
+    <td style="font-weight:500">${p.vendor}</td>
+    <td>${bb('bn',p.inc)}</td>
+    <td style="font-weight:600">AED ${p.val}</td>
+    <td>${p.eta}</td>
+    <td>${sbadge(p.ship)}</td>
+    <td>${p.partial?bb('bp',`${p.segs.filter(s=>s.ok).length}/${p.segs.length} arrived`,'ti-git-branch'):bb('bn','Full shipment')}</td>
+    <td>${cbadge(p.clear)}</td>
+    <td><span style="color:${p.days>30?'var(--danger)':p.days>14?'var(--warning)':'var(--success)'};font-weight:700">${p.days} days</span></td>
+  </tr>`).join('')}
+  </tbody></table>`;
+}
+function setPoFilter(f,el){
+  document.querySelectorAll('#potabs .tab').forEach(t=>t.classList.remove('act'));
+  el.classList.add('act');
+  const w=document.getElementById('po-tbl-wrap');
+  if(w)w.innerHTML=renderPOTable(f);
+}
+
+function rPODetail(el,ta){
+  const po=DATA.pos.find(p=>p.id===ST.pg.selPO)||DATA.pos[0];
+  const canConvert=(po.ship==='Arrived'||po.segs.some(s=>s.ok))&&po.clear==='Not Started';
+  const hasClr=po.clear==='In Progress'||po.clear==='Cleared';
+  ta.innerHTML=`
+    ${canConvert?`<button class="btn btn-p btn-sm" onclick="convertToClearance('${po.id}')"><i class="ti ti-file-check"></i>Convert to clearance</button>`:''}
+    ${hasClr?`<button class="btn btn-p btn-sm" onclick="go('clr-detail',{clrPO:'${po.id}'})"><i class="ti ti-clipboard-list"></i>View clearance activities</button>`:''}
+    <button class="btn btn-sm" onclick="go('po-list')"><i class="ti ti-list"></i>Back to queue</button>
+  `;
+
+  const arrivedSegs=po.segs.filter(s=>s.ok).length;
+  const pct=po.partial&&po.segs.length?Math.round(arrivedSegs/po.segs.length*100):100;
+
+  el.innerHTML=`
+  ${canConvert?`<div class="al al-a"><i class="ti ti-info-circle"></i><div>This PO ${po.ship==='Arrived'?'has arrived':'has arrived consignments'}. Click <strong>"Convert to clearance"</strong> above to start the 6-step customs clearance workflow.</div></div>`:''}
+  ${hasClr?`<div class="al al-s"><i class="ti ti-circle-check"></i><div>Clearance record <strong>${po.clrId}</strong> is created and active. <span style="color:var(--success);cursor:pointer;font-weight:600;text-decoration:underline" onclick="go('clr-detail',{clrPO:'${po.id}'})">Open clearance activities →</span></div></div>`:''}
+
+  <div class="workflow-steps">
+    ${[['Upload','Detected'],['PO Queue','Active'],['Shipment','Tracking'],['Clearance',po.clear],['Cleared',po.clear==='Cleared'?'Done':'Pending']].map(([l,s],i)=>`<div class="ws ${i===0||i===1?'done':i===2?(po.ship==='Arrived'||po.ship==='Partial')?'done':'active':i===3?po.clear==='In Progress'?'active':po.clear==='Cleared'?'done':'pending':po.clear==='Cleared'?'done':'pending'}"><div class="ws-num">${i+1}</div>${l}</div>`).join('')}
+  </div>
+
+  <div class="dg">
+    <div class="df"><div class="dl">PO number</div><div class="dv">${po.id}</div></div>
+    <div class="df"><div class="dl">Vendor</div><div class="dv">${po.vendor}</div></div>
+    <div class="df"><div class="dl">Incoterms</div><div class="dv">${po.inc}</div></div>
+    <div class="df"><div class="dl">PO value</div><div class="dv">AED ${po.val}</div></div>
+    <div class="df"><div class="dl">Expected delivery</div><div class="dv">${po.eta}</div></div>
+    <div class="df"><div class="dl">Project code</div><div class="dv">${po.proj}</div></div>
+    <div class="df"><div class="dl">Clearance status</div><div class="dv">${cbadge(po.clear)}</div></div>
+    <div class="df"><div class="dl">Clearance ref</div><div class="dv">${po.clrId||'—'}</div></div>
+  </div>
+
+  ${po.partial?`
+  <div class="section-title"><i class="ti ti-git-branch"></i> Partial shipment — ${arrivedSegs}/${po.segs.length} consignments arrived</div>
+  <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:5px"><span>Overall receipt progress</span><span style="font-weight:700">${pct}%</span></div><div class="pb"><div class="pf ${pct===100?'pf-g':'pf-b'}" style="width:${pct}%"></div></div></div>
+  ${po.segs.map(seg=>`<div class="seg">
+    <div class="sn ${seg.ok?'sn-d':'sn-p'}">${seg.no}</div>
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <span style="font-weight:600;font-size:12px">Consignment ${seg.no} — ${seg.qty} of order</span>
+        ${seg.ok?bb('bs','Arrived','ti-circle-check'):bb('bw','In transit','ti-ship')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;font-size:11px;color:var(--text3)">
+        <span><strong>BL/AWB:</strong> ${seg.bl}</span><span><strong>Vessel:</strong> ${seg.vessel}</span><span><strong>ETA:</strong> ${seg.eta}</span><span><strong>Weight:</strong> ${seg.wt}</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;flex-shrink:0">
+      ${!seg.ok?`<button class="btn btn-s btn-sm" onclick="markArrived('${po.id}',${seg.no-1})"><i class="ti ti-check"></i>Mark arrived</button>`:''}
+    </div>
+  </div>`).join('')}
+  <button class="btn btn-sm" style="margin-top:6px"><i class="ti ti-plus"></i>Add consignment</button>
+  `:`
+  <div class="section-title">Shipment details</div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <select class="fi" style="width:180px"><option ${po.ship==='Arrived'?'selected':''}>Arrived</option><option ${po.ship==='In Transit'?'selected':''}>In Transit</option><option ${po.ship==='Pending'?'selected':''}>Pending</option></select>
+    <button class="btn btn-sm" onclick="toast('Shipment status updated')">Update status</button>
+    <button class="btn btn-sm" onclick="convertToPartial('${po.id}')"><i class="ti ti-git-branch"></i>Split to partial</button>
+  </div>`}
+
+  <div class="section-title">Documents</div>
+  <div class="card" style="margin-bottom:0">
+    ${['Commercial Invoice','Packing List','Bill of Lading / AWB','Certificate of Origin'].map((d,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:12px"><i class="ti ti-file" style="margin-right:6px;color:var(--text3)"></i>${d}</span>
+      <span class="bdg ${i<2?'bs':'bw'}">${i<2?'Uploaded':'Pending'}</span>
+    </div>`).join('')}
+    <button class="btn btn-sm" style="margin-top:12px"><i class="ti ti-upload"></i>Upload document</button>
+  </div>`;
+}
+
+function convertToClearance(poId){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(!po)return;
+  po.clear='In Progress';
+  if(!po.clrId)po.clrId='CLR-'+new Date().getFullYear()+'-'+poId.split('-').pop();
+  if(!po.acts||!po.acts.length)po.acts=IMP_ACTS.map((n,i)=>({name:n,acct:IMP_ACCTS[i],status:'pending',ref:'',amt:''}));
+  toast('✓ Clearance '+po.clrId+' created — 6 activities ready for Jeffrey');
+  go('clr-detail',{clrPO:poId});
+}
+function markArrived(poId,idx){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(po&&po.segs[idx])po.segs[idx].ok=true;
+  if(po.segs.every(s=>s.ok))po.ship='Arrived';
+  toast('✓ Consignment '+(idx+1)+' marked as arrived');
+  go('po-detail',{selPO:poId});
+}
+function convertToPartial(poId){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(po){po.partial=true;po.ship='Partial';po.segs=[{no:1,bl:'',vessel:'',qty:'100%',eta:po.eta,ok:false,wt:''}];}
+  go('po-detail',{selPO:poId});
+}
+
+function rClearList(el,ta){
+  ta.innerHTML='';
+  const records=DATA.pos.filter(p=>p.clrId);
+  el.innerHTML=`
+  ${records.length===0?`<div class="al al-a"><i class="ti ti-info-circle"></i>No clearance records yet. Open an arrived PO and click "Convert to clearance" to create one.</div>`:''}
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+  <table><thead><tr><th>Clearance ref</th><th>PO number</th><th>Vendor</th><th>Project</th><th>Activity progress</th><th>Total cost</th><th>Status</th><th></th></tr></thead><tbody>
+  ${records.map(p=>{
+    const done=p.acts.filter(a=>a.status==='done').length;
+    const na=p.acts.filter(a=>a.status==='na').length;
+    const tot=p.acts.length||6;
+    const pct=Math.round((done+na)/tot*100);
+    const cost=p.acts.filter(a=>a.amt&&a.status==='done').reduce((s,a)=>s+parseInt(a.amt||0),0);
+    return`<tr class="cl" onclick="go('clr-detail',{clrPO:'${p.id}'})">
+      <td style="color:var(--accent);font-weight:600">${p.clrId}</td>
+      <td style="font-weight:500">${p.id}</td>
+      <td>${p.vendor}</td>
+      <td>${p.proj}</td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="pb" style="width:90px"><div class="pf ${pct===100?'pf-g':'pf-b'}" style="width:${pct}%"></div></div><span style="font-size:11px;color:var(--text3);font-weight:600">${done+na}/${tot}</span></div></td>
+      <td style="font-weight:600">AED ${cost.toLocaleString()}</td>
+      <td>${cbadge(p.clear)}</td>
+      <td><button class="btn btn-sm" onclick="event.stopPropagation();go('clr-detail',{clrPO:'${p.id}'})">Open →</button></td>
+    </tr>`;
+  }).join('')}
+  </tbody></table></div>`;
+}
+
+function rClearDetail(el,ta){
+  const po=DATA.pos.find(p=>p.id===ST.pg.clrPO)||DATA.pos.find(p=>p.clrId);
+  if(!po){el.innerHTML='<div class="al al-w"><i class="ti ti-alert-triangle"></i>No clearance record found. Go back and convert a PO first.</div>';return;}
+  const done=po.acts.filter(a=>a.status==='done').length;
+  const na=po.acts.filter(a=>a.status==='na').length;
+  const tot=po.acts.length;
+  const allDone=done+na===tot&&tot>0;
+  const totalCost=po.acts.filter(a=>a.amt&&a.status==='done').reduce((s,a)=>s+parseInt(a.amt||0),0);
+  const pct=tot?Math.round((done+na)/tot*100):0;
+
+  ta.innerHTML=`
+    <button class="btn btn-sm" onclick="saveClr()"><i class="ti ti-device-floppy"></i>Save progress</button>
+    ${allDone&&po.clear!=='Cleared'?`<button class="btn btn-s btn-sm" onclick="completeClr('${po.id}')"><i class="ti ti-circle-check"></i>Mark as Cleared</button>`:''}
+    ${po.clear==='Cleared'?`<span class="bdg bs" style="padding:6px 12px"><i class="ti ti-circle-check"></i>Clearance completed</span>`:''}
+  `;
+
+  el.innerHTML=`
+  <div class="bk" onclick="go('clearance')"><i class="ti ti-arrow-left"></i>Back to clearance list</div>
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px">
+    <div><span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Clearance ref</span><div style="font-size:15px;font-weight:700;color:var(--accent);margin-top:2px">${po.clrId}</div></div>
+    <div><span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Source PO</span><div style="font-size:14px;font-weight:600;margin-top:2px;cursor:pointer;color:var(--text);text-decoration:underline" onclick="go('po-detail',{selPO:'${po.id}'})">${po.id}</div></div>
+    <div><span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;font-weight:600">Vendor</span><div style="font-size:14px;font-weight:600;margin-top:2px">${po.vendor}</div></div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:11px;color:var(--text3);font-weight:600;margin-bottom:5px">${done+na} of ${tot} activities complete (${pct}%)</div>
+      <div class="pb" style="width:200px"><div class="pf ${pct===100?'pf-g':'pf-b'}" style="width:${pct}%"></div></div>
+    </div>
+  </div>
+
+  <div class="dg">
+    <div class="df"><div class="dl">Vendor</div><div class="dv">${po.vendor}</div></div>
+    <div class="df"><div class="dl">Incoterms</div><div class="dv">${po.inc}</div></div>
+    <div class="df"><div class="dl">Project code</div><div class="dv">${po.proj}</div></div>
+    <div class="df"><div class="dl">Assigned officer</div><div class="dv">Jeffrey (Customs Officer)</div></div>
+  </div>
+
+  ${po.partial?`<div class="al al-p"><i class="ti ti-git-branch"></i>Partial shipment — this clearance covers the consignments that have arrived so far.</div>`:''}
+
+  <div class="section-title" style="border-top:none;padding-top:0">Clearance activities — 6 steps</div>
+  ${po.acts.map((act,i)=>{
+    const fkey=`${po.id}-${i}`;
+    return`<div class="ac" id="ac-${i}">
+      <div class="ac-hdr">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            <div style="width:22px;height:22px;border-radius:50%;background:${act.status==='done'?'var(--success)':act.status==='na'?'var(--text4)':'var(--surface2)'};color:${act.status==='done'?'#fff':act.status==='na'?'#fff':'var(--text3)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">${i+1}</div>
+            <div style="font-weight:600;font-size:13px">${act.name}</div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-left:30px"><i class="ti ti-credit-card" style="font-size:11px"></i> ${act.acct}</div>
+          ${act.status==='done'?`<div style="font-size:11px;color:var(--success);margin-left:30px;margin-top:3px;font-weight:500"><i class="ti ti-check"></i> Ref: ${act.ref||'—'} · AED ${parseInt(act.amt||0).toLocaleString()}</div>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          ${acbadge(act.status)}
+          ${act.status!=='done'?`<button class="btn btn-sm" onclick="toggleAct('${fkey}',${i})">${ST.expandedAct===fkey?'Cancel':'Record'}</button>`:''}
+          ${act.status==='pending'?`<button class="btn btn-sm" onclick="markNA('${po.id}',${i})">N/A</button>`:''}
+          ${act.status==='done'?`<button class="btn btn-sm" onclick="toggleAct('${fkey}',${i})">Edit</button>`:''}
+        </div>
+      </div>
+      <div id="af-${i}" class="ac-form" style="${ST.expandedAct===fkey?'display:block':''}">
+        <div class="fg2" style="margin-bottom:10px">
+          <div><label class="fl">Reference number</label><input class="fi" id="ref-${i}" value="${act.ref||''}" placeholder="e.g. DO-2025-441"></div>
+          <div><label class="fl">Amount (AED)</label><input class="fi" id="amt-${i}" type="number" value="${act.amt||''}" placeholder="0.00"></div>
+          <div><label class="fl">Payment date</label><input class="fi" type="date" value="2025-07-${String(i+1).padStart(2,'0')}"></div>
+          <div><label class="fl">Upload receipt</label><input type="file" class="fi" style="padding:5px"></div>
+        </div>
+        <button class="btn btn-p btn-sm" onclick="saveAct('${po.id}',${i})"><i class="ti ti-device-floppy"></i>Save activity</button>
+      </div>
+    </div>`;
+  }).join('')}
+
+  <div class="cs">
+    <div style="font-weight:700;margin-bottom:10px;font-size:13px;color:var(--text)">Cost summary</div>
+    ${po.acts.filter(a=>a.amt&&a.status==='done').map(a=>`<div class="cr"><span>${a.name}</span><span style="font-weight:600">AED ${parseInt(a.amt).toLocaleString()}</span></div>`).join('')}
+    ${po.acts.filter(a=>a.status==='na').map(a=>`<div class="cr" style="color:var(--text3)"><span>${a.name}</span><span>N/A</span></div>`).join('')}
+    <div class="cr"><span>Total clearance cost</span><span style="color:var(--accent)">AED ${totalCost.toLocaleString()}</span></div>
+  </div>`;
+}
+function toggleAct(fkey,idx){
+  ST.expandedAct=ST.expandedAct===fkey?null:fkey;
+  rClearDetail(document.getElementById('pg'),document.getElementById('ta'));
+}
+function markNA(poId,idx){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(po&&po.acts[idx])po.acts[idx].status='na';
+  rClearDetail(document.getElementById('pg'),document.getElementById('ta'));
+}
+function saveAct(poId,idx){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(!po)return;
+  const ref=(document.getElementById('ref-'+idx)||{}).value||'';
+  const amt=(document.getElementById('amt-'+idx)||{}).value||'';
+  po.acts[idx]={...po.acts[idx],status:'done',ref,amt};
+  ST.expandedAct=null;
+  toast('✓ Activity saved — '+po.acts[idx].name);
+  rClearDetail(document.getElementById('pg'),document.getElementById('ta'));
+}
+function saveClr(){toast('✓ Progress saved');}
+function completeClr(poId){
+  const po=DATA.pos.find(p=>p.id===poId);
+  if(po){po.clear='Cleared';toast('✓ '+po.clrId+' marked as Cleared — costs posted to '+po.proj);}
+  rClearDetail(document.getElementById('pg'),document.getElementById('ta'));
+}
+
+function rSOList(el,ta){
+  ta.innerHTML=`<button class="btn btn-p btn-sm" onclick="go('upload')"><i class="ti ti-upload"></i>Upload file</button>`;
+  el.innerHTML=`<div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden"><table>
+  <thead><tr><th>SO number</th><th>Customer</th><th>Destination</th><th>Incoterms</th><th>Value</th><th>Ship date</th><th>Dispatch</th><th>Days left</th><th>Doc status</th></tr></thead><tbody>
+  ${DATA.sos.map(s=>`<tr class="cl" onclick="go('so-detail',{selSO:'${s.id}'})">
+    <td style="color:var(--accent);font-weight:600">${s.id}</td>
+    <td style="font-weight:500">${s.cust}</td><td>${s.dest}</td>
+    <td>${bb('bn',s.inc)}</td>
+    <td style="font-weight:600">AED ${s.val}</td>
+    <td>${s.ship}</td>
+    <td>${s.partial?bb('bp',`${s.segs.filter(x=>x.ok).length}/${s.segs.length} shipped`,'ti-git-branch'):bb('bn','Full dispatch')}</td>
+    <td>${daysB(s.days)}</td>
+    <td>${dbadge(s.doc)}</td>
+  </tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function rSODetail(el,ta){
+  const so=DATA.sos.find(s=>s.id===ST.pg.selSO)||DATA.sos[0];
+  const hasActs=so.acts&&so.acts.length>0;
+  ta.innerHTML=`
+    ${!hasActs?`<button class="btn btn-p btn-sm" onclick="initExpActs('${so.id}')"><i class="ti ti-file-check"></i>Start export activities</button>`:''}
+    ${hasActs?`<button class="btn btn-p btn-sm" onclick="go('exp-acts',{selSO:'${so.id}'})"><i class="ti ti-clipboard-list"></i>Manage export activities</button>`:''}
+    <button class="btn btn-sm" onclick="go('so-list')"><i class="ti ti-list"></i>Back to queue</button>
+  `;
+  const shipped=so.partial?so.segs.filter(s=>s.ok).length:null;
+  el.innerHTML=`
+  <div class="dg">
+    <div class="df"><div class="dl">SO number</div><div class="dv">${so.id}</div></div>
+    <div class="df"><div class="dl">Customer</div><div class="dv">${so.cust}</div></div>
+    <div class="df"><div class="dl">Destination</div><div class="dv">${so.dest}</div></div>
+    <div class="df"><div class="dl">Incoterms</div><div class="dv">${so.inc}</div></div>
+    <div class="df"><div class="dl">SO value</div><div class="dv">AED ${so.val}</div></div>
+    <div class="df"><div class="dl">Project</div><div class="dv">${so.proj}</div></div>
+    <div class="df"><div class="dl">Required ship date</div><div class="dv">${so.ship}</div></div>
+    <div class="df"><div class="dl">Doc status</div><div class="dv">${dbadge(so.doc)}</div></div>
+  </div>
+  ${so.partial?`
+  <div class="section-title" style="border-top:none;padding-top:0"><i class="ti ti-git-branch"></i> Partial dispatch — ${shipped}/${so.segs.length} consignments shipped</div>
+  ${so.segs.map(seg=>`<div class="seg">
+    <div class="sn ${seg.ok?'sn-d':'sn-p'}">${seg.no}</div>
+    <div style="flex:1">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <span style="font-weight:600;font-size:12px">Consignment ${seg.no} — ${seg.qty}</span>
+        ${seg.ok?bb('bs','Shipped','ti-circle-check'):bb('bw','Pending dispatch','ti-clock')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:11px;color:var(--text3)">
+        <span><strong>BOE:</strong> ${seg.boe}</span><span><strong>Carrier:</strong> ${seg.carrier}</span><span><strong>Dispatch:</strong> ${seg.dep}</span><span><strong>Weight:</strong> ${seg.wt}</span>
+      </div>
+    </div>
+    <div style="flex-shrink:0">${!seg.ok?`<button class="btn btn-s btn-sm" onclick="markShipped('${so.id}',${seg.no-1})"><i class="ti ti-check"></i>Mark shipped</button>`:''}</div>
+  </div>`).join('')}
+  `:''}
+  <div class="section-title">Export documents</div>
+  <div class="card" style="margin-bottom:0">
+    ${['Commercial Invoice','Packing List','BOE (Export Declaration)','Certificate of Origin','Bill of Lading / AWB'].map((d,i)=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:12px"><i class="ti ti-file" style="margin-right:6px;color:var(--text3)"></i>${d}</span>
+      <span class="bdg ${i<3?'bs':'bw'}">${i<3?'Uploaded':'Pending'}</span>
+    </div>`).join('')}
+    <button class="btn btn-sm" style="margin-top:12px"><i class="ti ti-upload"></i>Upload document</button>
+  </div>`;
+}
+function initExpActs(soId){
+  const so=DATA.sos.find(s=>s.id===soId);
+  if(so)so.acts=EXP_ACTS.map((n,i)=>({name:n,acct:EXP_ACCTS[i],status:'pending',ref:'',amt:''}));
+  toast('✓ Export activities initialised for '+soId);
+  go('exp-acts',{selSO:soId});
+}
+function markShipped(soId,idx){
+  const so=DATA.sos.find(s=>s.id===soId);
+  if(so&&so.segs[idx])so.segs[idx].ok=true;
+  toast('✓ Consignment '+(idx+1)+' marked as shipped');
+  go('so-detail',{selSO:soId});
+}
+
+function rExpActs(el,ta){
+  const so=DATA.sos.find(s=>s.id===ST.pg.selSO)||DATA.sos.find(s=>s.acts&&s.acts.length);
+  if(!so||!so.acts||!so.acts.length){
+    el.innerHTML=`<div class="al al-a"><i class="ti ti-info-circle"></i>No SO selected or no activities initialised. <span style="color:var(--accent);cursor:pointer;font-weight:600;text-decoration:underline" onclick="go('so-list')">Go to SO queue →</span></div>`;
+    return;
+  }
+  const done=so.acts.filter(a=>a.status==='done').length;
+  const na=so.acts.filter(a=>a.status==='na').length;
+  const tot=so.acts.length;
+  const totalCost=so.acts.filter(a=>a.amt&&a.status==='done').reduce((s,a)=>s+parseInt(a.amt||0),0);
+  const pct=Math.round((done+na)/tot*100);
+  const allDone=done+na===tot;
+
+  ta.innerHTML=`
+    <button class="btn btn-sm" onclick="toast('✓ Progress saved')"><i class="ti ti-device-floppy"></i>Save progress</button>
+    ${allDone&&so.doc!=='Completed'?`<button class="btn btn-s btn-sm" onclick="completeExp('${so.id}')"><i class="ti ti-circle-check"></i>Complete export</button>`:''}
+    ${so.doc==='Completed'?`<span class="bdg bs" style="padding:6px 12px"><i class="ti ti-circle-check"></i>Export completed</span>`:''}
+  `;
+
+  el.innerHTML=`<div class="bk" onclick="go('so-detail',{selSO:'${so.id}'})"><i class="ti ti-arrow-left"></i>Back to SO detail</div>
+  <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div><span style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.04em">SO</span><div style="font-size:15px;font-weight:700;color:var(--accent)">${so.id}</div></div>
+    <div><span style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.04em">Customer</span><div style="font-size:14px;font-weight:600">${so.cust} — ${so.dest}</div></div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:11px;color:var(--text3);font-weight:600;margin-bottom:5px">${done+na}/${tot} complete (${pct}%)</div>
+      <div class="pb" style="width:180px"><div class="pf ${pct===100?'pf-g':'pf-b'}" style="width:${pct}%"></div></div>
+    </div>
+  </div>
+  ${so.acts.map((act,i)=>{
+    const fkey=`exp-${so.id}-${i}`;
+    return`<div class="ac">
+      <div class="ac-hdr">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            <div style="width:22px;height:22px;border-radius:50%;background:${act.status==='done'?'var(--success)':act.status==='na'?'var(--text4)':'var(--surface2)'};color:${act.status==='done'||act.status==='na'?'#fff':'var(--text3)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">${i+1}</div>
+            <div style="font-weight:600;font-size:13px">${act.name}</div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-left:30px"><i class="ti ti-credit-card" style="font-size:11px"></i> ${act.acct}</div>
+          ${act.status==='done'?`<div style="font-size:11px;color:var(--success);margin-left:30px;margin-top:3px;font-weight:500"><i class="ti ti-check"></i> Ref: ${act.ref||'—'} · AED ${parseInt(act.amt||0).toLocaleString()}</div>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          ${acbadge(act.status)}
+          ${act.status!=='done'?`<button class="btn btn-sm" onclick="toggleExpAct('${so.id}',${i})">${ST.expandedAct===fkey?'Cancel':'Record'}</button>`:''}
+          ${act.status==='pending'?`<button class="btn btn-sm" onclick="markExpNA('${so.id}',${i})">N/A</button>`:''}
+          ${act.status==='done'?`<button class="btn btn-sm" onclick="toggleExpAct('${so.id}',${i})">Edit</button>`:''}
+        </div>
+      </div>
+      <div id="expaf-${i}" class="ac-form" style="${ST.expandedAct===fkey?'display:block':''}">
+        <div class="fg2" style="margin-bottom:10px">
+          <div><label class="fl">Reference number</label><input class="fi" id="eref-${i}" value="${act.ref||''}" placeholder="Reference"></div>
+          <div><label class="fl">Amount (AED)</label><input class="fi" id="eamt-${i}" type="number" value="${act.amt||''}" placeholder="0.00"></div>
+          <div><label class="fl">Date</label><input class="fi" type="date" value="2025-07-01"></div>
+          <div><label class="fl">Document</label><input type="file" class="fi" style="padding:5px"></div>
+        </div>
+        <button class="btn btn-p btn-sm" onclick="saveExpAct('${so.id}',${i})"><i class="ti ti-device-floppy"></i>Save activity</button>
+      </div>
+    </div>`;
+  }).join('')}
+  <div class="cs">
+    <div style="font-weight:700;margin-bottom:10px;font-size:13px">Export cost summary</div>
+    ${so.acts.filter(a=>a.amt&&a.status==='done').map(a=>`<div class="cr"><span>${a.name}</span><span style="font-weight:600">AED ${parseInt(a.amt).toLocaleString()}</span></div>`).join('')}
+    ${so.acts.filter(a=>a.status==='na').map(a=>`<div class="cr" style="color:var(--text3)"><span>${a.name}</span><span>N/A</span></div>`).join('')}
+    <div class="cr"><span>Total export cost</span><span style="color:var(--accent)">AED ${totalCost.toLocaleString()}</span></div>
+  </div>`;
+}
+function toggleExpAct(soId,idx){
+  const fkey=`exp-${soId}-${idx}`;
+  ST.expandedAct=ST.expandedAct===fkey?null:fkey;
+  rExpActs(document.getElementById('pg'),document.getElementById('ta'));
+}
+function markExpNA(soId,idx){
+  const so=DATA.sos.find(s=>s.id===soId);
+  if(so&&so.acts[idx])so.acts[idx].status='na';
+  rExpActs(document.getElementById('pg'),document.getElementById('ta'));
+}
+function saveExpAct(soId,idx){
+  const so=DATA.sos.find(s=>s.id===soId);
+  if(!so)return;
+  const ref=(document.getElementById('eref-'+idx)||{}).value||'';
+  const amt=(document.getElementById('eamt-'+idx)||{}).value||'';
+  so.acts[idx]={...so.acts[idx],status:'done',ref,amt};
+  ST.expandedAct=null;
+  toast('✓ Activity saved — '+so.acts[idx].name);
+  rExpActs(document.getElementById('pg'),document.getElementById('ta'));
+}
+function completeExp(soId){
+  const so=DATA.sos.find(s=>s.id===soId);
+  if(so){so.doc='Completed';toast('✓ Export '+soId+' completed — all activities done');}
+  rExpActs(document.getElementById('pg'),document.getElementById('ta'));
+}
+
+function rReports(el,ta){
+  ta.innerHTML=`<button class="btn btn-sm"><i class="ti ti-download"></i>Export CSV</button>`;
+  el.innerHTML=`
+  <div class="kgrid">
+    <div class="kpi"><div class="kl">Import costs (Jun)</div><div class="kv">AED 62K</div></div>
+    <div class="kpi warn"><div class="kl">Export costs (Jun)</div><div class="kv">AED 30K</div></div>
+    <div class="kpi success"><div class="kl">Clearances completed</div><div class="kv" style="color:var(--success)">9</div></div>
+    <div class="kpi"><div class="kl">On-time clearance rate</div><div class="kv">78%</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card"><div class="ct" style="margin-bottom:12px">Cost by project code</div>
+    ${[['PRJ-07','5,050',65],['PRJ-05','12,300',80],['PRJ-09','18,400',100],['PRJ-03','8,200',55],['PRJ-06','9,100',60]].map(([p,v,pct])=>`
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:500">${p}</span><span style="font-weight:700">AED ${v}</span></div>
+    <div class="pb"><div class="pf pf-b" style="width:${pct}%"></div></div></div>`).join('')}
+    </div>
+    <div class="card"><div class="ct" style="margin-bottom:12px">Cost by payment account</div>
+    ${[['ALAAN Corporate Card','3,850'],['Dubai Customs CDR','4,200'],['DP World Account','2,100'],['TT (Bank Transfer)','14,400'],['DCCI Prepaid','550']].map(([a,v])=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="font-weight:500">${a}</span><span class="bdg bn">AED ${v}</span></div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct" style="margin-bottom:12px">All clearance records</div>
+    <table><thead><tr><th>Clearance ref</th><th>Source PO</th><th>Type</th><th>Vendor/Customer</th><th>Project</th><th>Total cost</th><th>Status</th></tr></thead><tbody>
+      ${DATA.pos.filter(p=>p.clrId).map(p=>{
+        const cost=p.acts.filter(a=>a.amt&&a.status==='done').reduce((s,a)=>s+parseInt(a.amt||0),0);
+        return`<tr class="cl" onclick="go('clr-detail',{clrPO:'${p.id}'})"><td style="color:var(--accent);font-weight:600">${p.clrId}</td><td>${p.id}</td><td>${bb('ba','Import')}</td><td>${p.vendor}</td><td>${p.proj}</td><td style="font-weight:600">AED ${cost.toLocaleString()}</td><td>${cbadge(p.clear)}</td></tr>`;
+      }).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function rSettings(el,ta){
+  ta.innerHTML='';
+  el.innerHTML=`<div class="tabs" id="stabs">
+    <div class="tab act" onclick="swTab(0,this)">Team / users</div>
+    <div class="tab" onclick="swTab(1,this)">Tax code mappings</div>
+    <div class="tab" onclick="swTab(2,this)">Payment accounts</div>
+  </div>
+  <div id="st0">
+    <div class="card"><div class="ch"><div class="ct">Fabtech Engineering — team</div><button class="btn btn-p btn-sm">+ Add user</button></div>
+    <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody>
+    ${Object.values(USERS).map(u=>`<tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:50%;background:#eff6ff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">${u.name.slice(0,2).toUpperCase()}</div><span style="font-weight:600">${u.name}</span></div></td>
+      <td style="color:var(--text3)">${u.email}</td>
+      <td>${bb(u.role==='Admin'?'bd':u.role==='Customs Officer'?'ba':u.role==='Finance'?'bn':'bw',u.role)}</td>
+      <td>${bb('bs','Active','ti-circle-check')}</td>
+    </tr>`).join('')}
+    </tbody></table></div>
+  </div>
+  <div id="st1" style="display:none"><div class="card"><div class="ch"><div class="ct">Tax code mappings</div><button class="btn btn-p btn-sm">+ Add mapping</button></div>
+    <table><thead><tr><th>Tax code</th><th>Description</th><th>Classification</th><th>Auto-queue</th></tr></thead><tbody>
+      <tr><td style="font-weight:700">IMPVAT</td><td>Import VAT / Customs Duty</td><td>${bb('ba','IMPORT')}</td><td>Import PO queue</td></tr>
+      <tr><td style="font-weight:700">EXPZERO</td><td>Export Zero-Rated</td><td>${bb('bs','EXPORT')}</td><td>Export SO queue</td></tr>
+      <tr><td style="font-weight:700">STD5</td><td>Standard Local 5%</td><td>${bb('bn','LOCAL')}</td><td>Excluded</td></tr>
+    </tbody></table></div></div>
+  <div id="st2" style="display:none"><div class="card"><div class="ch"><div class="ct">Payment accounts</div></div>
+    <table><thead><tr><th>Account name</th><th>Type</th><th>Used for</th><th>Direction</th></tr></thead><tbody>
+      ${[['ALAAN Corporate Card','Corporate Card','DO Payment, MOFA, GCC Certificate','BOTH'],['Dubai Customs CDR','Government Portal','BOE (Import and Export)','BOTH'],['Dubai Customs DR','Government Debit','Duty Deposit','IMPORT'],['DP World Account','Port Authority','Port Charges','BOTH'],['TT (Bank Transfer)','Bank Wire','Freight Invoice','BOTH'],['DCCI Prepaid Account','Chamber of Commerce','Certificate of Origin','EXPORT']].map(([n,t,u,d])=>`
+      <tr><td style="font-weight:600">${n}</td><td style="color:var(--text3)">${t}</td><td style="color:var(--text3);font-size:11px">${u}</td><td>${bb('bn',d)}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+function swTab(idx,el){
+  document.querySelectorAll('#stabs .tab').forEach(t=>t.classList.remove('act'));
+  el.classList.add('act');
+  [0,1,2].forEach(i=>{const d=document.getElementById('st'+i);if(d)d.style.display=i===idx?'block':'none';});
+}
+
+window.addEventListener('load',()=>{ST.user=USERS['admin'];go('dash');});
+</script>
+</body>
+</html>
